@@ -1,0 +1,140 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twiggy • Genie</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f7f6ef;color:#1d3830;font:16px/1.55 system-ui;max-width:1150px;padding:0 4%}header,.row{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}header{padding:24px 0 32px}b.logo{letter-spacing:-1.7px;font-size:28px}i{color:#df5528}small,.hint{font-size:13px;color:#566960}main{display:grid;grid-template-columns:1.85fr 1fr;gap:24px}section,aside{border:1px solid #e1e2d8;background:white;padding:24px;border-radius:22px;min-width:0}aside{align-self:start}h1{font:normal clamp(36px,5vw,58px)/1.08 Georgia;margin:12px 0 26px;letter-spacing:-1.9px}h2{margin:0 0 16px;font-size:21px}button,input,select{font:inherit;padding:11px 14px;border:1px solid #d5dbce;border-radius:12px;background:white;color:inherit;max-width:100%}button{cursor:pointer;background:#174939;color:white;border-color:transparent;font-weight:600}button:hover{filter:brightness(.9)}button:disabled{opacity:.45}.pill{font-size:13px;background:#ecf3e9;color:#204e38;border-radius:30px;padding:9px 14px;margin:3px 0}.tag{letter-spacing:2px;font-weight:bold;font-size:11px;color:#b44623}form{display:grid;gap:12px}label{display:grid;gap:4px;font-size:14px}#talk{grid-template-columns:minmax(0,1fr) auto;margin-top:20px}#log{max-height:40vh;overflow:auto;overflow-wrap:anywhere}article{white-space:pre-wrap;border-radius:14px;background:#f1f4ec;padding:14px;margin:14px 0}.mine{background:#ffeadb;margin-left:15%}hr{border:0;border-top:1px solid #e3e5dc;margin:20px 0}#alert{color:#ac3b15}footer{font-size:13px;padding:18px 0;color:#647069}summary{cursor:pointer}details input{width:100%;margin:4px 0}#login{max-width:490px;margin:auto} [hidden]{display:none!important}@media(max-width:760px){main{grid-template-columns:1fr}section,aside{padding:16px}header{padding:13px 0}}
+
+:root{--ink:#172e2c;--accent:#fbc854;--sage:#00604e;--muted:#51685f}
+body{color:var(--ink);max-width:1240px;font-family:Inter, "Segoe UI", system-ui, sans-serif;background:#f6f6ef;padding-bottom:20px}
+button{background:var(--sage);transition:transform .15s,filter .15s}button:hover{transform:translateY(-1px);filter:brightness(.94)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e8a827;outline-offset:2px}
+.logo{display:flex;gap:9px;align-items:center}.logo svg{width:39px;height:39px}
+header{padding:22px 0 26px}#login{padding:0;display:grid;grid-template-columns:1.16fr 1fr;max-width:100%;border:0;overflow:hidden;box-shadow:0 12px 34px #122f2910}
+.intro{background:#0b4238;color:#fffdf3;padding:clamp(26px,4vw,52px);position:relative;overflow:hidden;isolation:isolate}
+.intro:after{content:"";position:absolute;bottom:-160px;right:-240px;width:460px;height:460px;border:1px solid #ffffff29;border-radius:50%;box-shadow:0 0 0 40px #ffffff08,0 0 0 80px #ffffff06,0 0 0 120px #ffffff05;z-index:-1}
+.intro h1{font-size:clamp(42px,5.4vw,73px);margin-top:32px;letter-spacing:-2.6px;line-height:1.02}
+.intro em{color:#ffd46b;font-weight:400}.intro .tag{color:#ffda7d}.intro p{max-width:385px;color:#c9e2d7}
+.example{margin-top:38px;display:grid;gap:14px;font-size:15px;max-width:435px}
+.ask{background:#ffdb82;justify-self:end;color:#173930;max-width:85%;border-radius:20px 20px 3px 20px;padding:13px 19px}
+.answer{background:#fffef9;color:#173930;border-radius:20px 20px 20px 3px;justify-self:start;padding:17px;display:flex;align-items:center;gap:14px}
+.answer strong{display:block}.answer small{display:block;margin-top:2px}
+.answer svg{flex-shrink:0}
+#auth{padding:clamp(24px,3.6vw,44px);gap:14px;align-content:center}
+#auth .row>label{flex:1;min-width:112px}
+#auth h2{font-size:26px;letter-spacing:-.8px;margin:0}
+#auth label{font-weight:600;gap:6px}select,input{width:100%;font-weight:400;min-width:0;padding:10px 12px}
+#auth summary{font-size:14px;color:var(--sage);font-weight:600}#auth button{margin-top:4px}
+#auth details input{font-size:15px}#auth details button{padding:8px 16px;font-size:14px}
+#auth #demo{padding:13px;border-radius:13px}#auth details:last-child{border-top:1px solid #e0e6db;padding-top:12px}
+#auth input[type=password]{margin-bottom:8px}
+#workspace>section{padding:clamp(18px,3vw,34px)}#workspace h1{font-size:clamp(33px,4vw,50px);margin-bottom:20px}
+#workspace .tag{color:#975210}#tips{display:flex;flex-wrap:wrap;gap:5px}
+.pill{color:#155142;background:#edf5ef;padding:8px 13px;font-size:13px}
+aside .pill{margin-right:4px}#log article:not(.mine){background:#f1f6f2}#log .mine{background:#fff1cb;border-radius:18px 18px 3px 18px;width:fit-content;margin-left:auto;max-width:90%}
+#log .trace{font:12px/1.6 ui-monospace,monospace;color:#4e635e;overflow-wrap:anywhere}
+#log button{background:#155142;color:white;margin:8px 8px 0 0}#log button+button{background:white;color:#155142;border:1px solid #155142}
+#talk{border-top:1px solid #e1e6dd;padding-top:18px}#talk input{width:100%}
+#basket h2{border-top:1px solid #e1e6dd;margin:12px 0;padding-top:12px}
+#basket p{margin:3px 0 14px}#orders small{display:block}
+#orders p{font-weight:600;font-size:14px;margin:12px 0 0}.status{font-size:13px;color:#20564d;border-left:3px solid #e8b646;padding:5px 12px;margin:10px 0}
+#alert:not(:empty){padding:12px 0}footer{margin-top:4px}footer a{color:var(--sage)}
+@media(max-width:800px){#login{grid-template-columns:1fr}.intro{padding:24px}.intro h1{margin:7px 0 10px;font-size:39px}.intro p{margin:0}.example{display:none}#auth{gap:10px}#who{font-size:12px}header{padding:14px 0}#workspace aside{padding:20px}#log{max-height:48vh}}
+#orders small{overflow-wrap:anywhere}.trace{overflow-wrap:anywhere}#log{scrollbar-width:thin}#talk input{min-width:0}#talk button{padding:10px}#auth details{min-width:0}#orders button{overflow-wrap:anywhere}#workspace>section{min-width:0}
+</style>
+<header><b class="logo"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="14" fill="#ffcd5b"/><path d="M8 23h28a14 14 0 01-28 0" fill="#0b4238"/><path d="M16 18c-4-5 5-5 1-11m7 11c-4-5 5-5 1-11m6 11c-3-3 3-5 2-8" stroke="#0b4238" stroke-width="2.3" fill="none" stroke-linecap="round"/></svg>twiggy<span style="font-weight:400">Genie</span></b><div class="row"><span id="who" class="hint">6 cities · 120 kitchens</span><button id="logout" hidden class="pill">Sign out</button></div></header>
+<div id="alert" role="alert"></div>
+<section id="login"><div class="intro">
+<div class="tag">TWIGGY &nbsp; / &nbsp; FOOD ASSISTANT</div>
+<h1>Tell me what<br>you’re <em>craving.</em></h1>
+<p>Find a meal that fits your diet, time and budget. You review every order before it’s placed.</p>
+<div class="example"><div class="ask">Spicy, vegetarian, under ₹300. Can it arrive in 30 minutes?</div>
+<div class="answer"><svg width="58" height="58" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="30" fill="#f8e4bd"/><circle cx="30" cy="30" r="24" fill="#fff9eb"/><circle cx="30" cy="30" r="20" fill="#c34518"/><g fill="#ffce68"><rect x="16" y="21" width="12" height="11" rx="3" transform="rotate(-18 22 26)"/><rect x="32" y="17" width="10" height="11" rx="3" transform="rotate(25 37 22)"/><rect x="28" y="32" width="12" height="10" rx="3" transform="rotate(-12 34 37)"/></g><path d="M33 31Q25 19 31 18Q37 21 33 31M25 39Q11 39 17 34Q21 32 25 39M40 30Q50 26 45 36" fill="#347749"/></svg><div><strong>Kadai Paneer (Regular)</strong><small>₹272 &nbsp; · &nbsp; 28 min &nbsp; · &nbsp; Veg</small><small>Contains dairy</small></div></div><small style="color:#bdd5cd">Sample match · Bengaluru</small></div></div>
+<form id="auth">
+<h2>Set your preferences</h2>
+<label>City<select id="city"><option>Bengaluru</option><option>Mumbai</option><option>Pune</option><option>Delhi</option><option>Chennai</option><option>Hyderabad</option></select></label>
+<div class="row"><label>Diet<select id="diet"><option>veg</option><option>jain</option><option>eggetarian</option><option>nonveg</option></select></label><label>Budget ₹<input type="number" id="budget" min="1" value="500"></label></div>
+<label>Allergens · comma separated<input id="allergens" value="peanut"></label>
+<details><summary>Delivery address and coordinates</summary><input id="address" placeholder="Street address"><input id="lat" placeholder="Latitude"><input id="lng" placeholder="Longitude"><small>ETA uses city centre unless both coordinates are provided.</small></details>
+<button type="button" id="demo">Try a demo profile →</button><details><summary>Sign up or log in</summary><input id="name" placeholder="Username" required><input type="password" id="pwd" placeholder="Password · 15+ characters"><button type="button" id="signup">Sign up</button> <button id="signin">Log in</button></details></form></section>
+<main hidden id="workspace"><section><div class="tag">GENIE / CHAT</div><h1>What are you<br>in the mood for?</h1>
+<div id="tips"><button class="pill">Spicy under ₹300 in 30 minutes</button> <button class="pill">Dosa</button><button class="pill">My usual</button> <button class="pill">Dessert under 200</button></div>
+<div id="log" aria-live="polite"></div>
+<form id="talk"><input id="msg" required maxlength="500" autocomplete="off" placeholder="Ask for a dish or say “make it two”"><button>Send ↑</button></form></section>
+<aside><h2>Your cart</h2><div id="basket"></div><div class="row" id="actions"><button class="pill">Preview</button><button class="pill">Clear cart</button></div><hr><h2>Orders</h2><div id="orders"></div><small>Live updates after checkout</small></aside></main>
+<footer>Simulation only · No payments or real deliveries. Ingredient labels come from the sample catalogue and cannot verify food safety. <a href="/docs">API docs</a></footer>
+<script>
+const $=id=>document.getElementById(id), val=id=>$(id).value.trim()
+let token=sessionStorage.token||'', cid='', busy=false
+function add(parent,tag,text,cls=''){let n=document.createElement(tag);n.className=cls;n.textContent=text;parent.append(n);return n}
+async function api(path,body,method){
+ let r=await fetch('/api/'+path,{method:method||(body?'POST':'GET'),headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(body)})
+ if(!r.ok){let e=(await r.json()).detail;throw Error(typeof e==='string'?e:e[0].msg)}
+ return path==='chat'?r:await r.json()
+}
+function error(e){$('alert').textContent=e.message}
+async function enter(mode){
+ let profile={city:val('city'),diet:val('diet'),budget:+val('budget'),allergens:val('allergens').split(',').map(x=>x.trim()).filter(Boolean)}
+ let login={username:val('name'),password:$('pwd').value}
+ let address=val('address')||'City centre'
+ try{
+ if(mode!=='login' && !!val('lat')!==!!val('lng'))throw Error('Enter both coordinates or leave both empty.')
+ let path=mode==='eval/token'?mode:'auth/'+mode
+ let body=mode==='eval/token'?profile:mode==='login'?login:{...login,profile:{...profile,address}}
+ token=sessionStorage.token=(await api(path,body)).token
+ if(mode==='eval/token'&&val('address'))await api('profile',{...profile,address},'PUT')
+ if(mode!=='login'&&val('lat'))await api('delivery-point',{lat:+val('lat'),lng:+val('lng')},'PUT')
+ $('pwd').value='';await refresh();$('alert').textContent=''
+ }catch(e){error(e)}
+}
+$('auth').onsubmit=e=>{e.preventDefault();enter('login')}
+$('demo').onclick=()=>enter('eval/token')
+$('signup').onclick=()=>enter('signup')
+$('logout').onclick=async()=>{try{await api('auth/logout',{})}finally{sessionStorage.removeItem('token');location.reload()}}
+const watching=new Set()
+async function watch(id){
+ if(watching.has(id))return
+ watching.add(id)
+ try{
+  const res=await fetch('/api/orders/'+id+'/events',{headers:{Authorization:'Bearer '+token}})
+  if(!res.ok)return
+  let data='', first=true
+  for await(let part of res.body.pipeThrough(new TextDecoderStream())){
+    data+=part;let lines=data.split('\n\n');data=lines.pop()
+    for(let line of lines){
+      if(!line.startsWith('data: '))continue
+      let ev=JSON.parse(line.slice(6))
+      if(!first){add($('log'),'div','Order '+id.slice(-5)+' · '+ev.status.replaceAll('_',' '),'status');$('log').scrollTop=$('log').scrollHeight;await refresh()}
+      first=false
+    }
+  }
+ }catch(e){console.warn('Live feed interrupted')}finally{watching.delete(id)}
+}
+async function refresh(){
+ let {profile:p,cart,orders}=await api('me')
+ $('login').hidden=true;$('workspace').hidden=$('logout').hidden=false
+ $('who').textContent=[p.city,p.diet,'₹'+p.budget,...p.allergens.map(x=>'No '+x)].join(' · ')
+ let b=$('basket');b.replaceChildren()
+ if(!cart.items.length)add(b,'p','Your cart is empty.','hint')
+ for(let d of cart.items){add(b,'strong',d.quantity+' × '+d.name+' · ₹'+(d.price*d.quantity));add(b,'p',d.restaurant+' · '+d.veg_type+' · '+d.eta+' min · Spice '+d.spice_level+'/5 · Listed allergens: '+(d.allergens.join(', ')||'none'),'hint')}
+ add(b,'h2','Total ₹'+cart.total)
+ $('orders').replaceChildren()
+ if(!orders.length)add($('orders'),'small','No orders yet.')
+ for(let o of orders.slice(0,4)){if(!['DELIVERED','CANCELLED'].includes(o.status))watch(o.order_id);add($('orders'),'p',o.status.replaceAll('_',' ')+' · ₹'+o.total);add($('orders'),'small',o.order_id);if(['PLACED','ACCEPTED'].includes(o.status))add($('orders'),'button','Cancel '+o.order_id,'pill').onclick=()=>send('cancel '+o.order_id)}
+}
+async function send(text){
+ if(busy||!text)return;document.querySelectorAll('#log button').forEach(x=>x.disabled=true);busy=true;$('talk').querySelector('button').disabled=true;$('msg').value='';$('alert').textContent=''
+ const log=$('log');add(log,'article',text,'mine');let trace=add(log,'div','','trace'),reply=add(log,'article','')
+ try{
+ let r=await api('chat',{text,confirmation_id:cid}),buffer='';cid=''
+ for await(let part of r.body.pipeThrough(new TextDecoderStream())){
+ buffer+=part;let lines=buffer.split('\n');buffer=lines.pop()
+ for(let l of lines){let f=JSON.parse(l);if(f.tool)trace.textContent+=(trace.textContent?' → ':'')+f.tool;if(f.finished)trace.textContent+=f.ok?' ✓':' ×';if(f.delta)reply.textContent+=f.delta;if(f.result)cid=f.result.confirmation_id||'';log.scrollTop=log.scrollHeight}
+ }
+ if(cid){reply.dataset.cid=cid;add(reply,'br','');for(let t of ['Yes','No'])add(reply,'button',t,'pill').onclick=()=>{if(cid && reply.dataset.cid===cid)send(t)}}
+ log.scrollTop=log.scrollHeight;await refresh()
+ }catch(e){error(e)}finally{busy=false;$('talk').querySelector('button').disabled=false;$('msg').focus()}
+}
+$('talk').onsubmit=e=>{e.preventDefault();send(val('msg'))}
+document.querySelectorAll('#tips button,#actions button').forEach(b=>b.onclick=()=>send(b.textContent))
+if(token)refresh().catch(()=>{token='';sessionStorage.removeItem('token')})
+setInterval(()=>{if(token&&!busy)refresh().catch(error)},12000)
+</script></html>

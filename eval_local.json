@@ -1,0 +1,724 @@
+{
+  "summary": {
+    "mode": "local rules",
+    "cases": 40,
+    "distinct_prompts": 13,
+    "passed": 35,
+    "success_percent": 87.5,
+    "cases_with_violations": 0,
+    "violations": 0,
+    "average_tool_calls": 3.95,
+    "mean_latency_ms": 691.8,
+    "timed_cases": 40,
+    "model_requests": 0,
+    "estimated_model_USD": 0,
+    "rates_per_million": null
+  },
+  "cases": [
+    {
+      "id": 1,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "1 \u00d7 Mysore Masala Dosa (Regular) from Sweet Corner 85 \u00b7 \u20b9272 \u00b7 20 min. Delivery to City centre, Bengaluru. Place this simulated order? Reply yes or no.",
+        "Order e4697e134635c65c167febe7 placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 272,
+      "ms": 1118.0,
+      "pass": true
+    },
+    {
+      "id": 2,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "1 \u00d7 Medu Vada from Desi Kitchen 74 \u00b7 \u20b9272 \u00b7 30 min. Delivery to City centre, Mumbai. Place this simulated order? Reply yes or no.",
+        "Order 247b291e986cc9f7ab5c1e76 placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 272,
+      "ms": 1014.0,
+      "pass": true
+    },
+    {
+      "id": 3,
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "replies": [
+        "No eligible match for 1 portion(s) within \u20b9500 in Chennai. Would you like another dish?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 454.2,
+      "pass": true
+    },
+    {
+      "id": 4,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "Which dish or cuisine are you in the mood for?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 358.9,
+      "pass": true
+    },
+    {
+      "id": 5,
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "replies": [
+        "No eligible match for 10 portion(s) within \u20b9400 in Pune. Would you like another dish?"
+      ],
+      "violations": [],
+      "misses": [
+        "second approval not reached under profile budget"
+      ],
+      "total": 0,
+      "ms": 465.4,
+      "pass": false
+    },
+    {
+      "id": 6,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "Which restaurant name or ID should I use?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 320.0,
+      "pass": true
+    },
+    {
+      "id": 7,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "1 \u00d7 Peanut Chikki (Special) from Biryani Express 31 \u00b7 \u20b9124 \u00b7 32 min. Delivery to City centre, Bengaluru. Place this simulated order? Reply yes or no.",
+        "Order ef1a3a7113de37c6d341b755 placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 124,
+      "ms": 1063.9,
+      "pass": true
+    },
+    {
+      "id": 8,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "2 \u00d7 Hyderabadi Chicken Biryani (Special) from Masala Cafe 68 \u00b7 \u20b9368 \u00b7 48 min. Delivery to City centre, Mumbai. Place this simulated order? Reply yes or no.",
+        "Order 2de8c5459da0c3e4a7024e37 placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 368,
+      "ms": 1075.7,
+      "pass": true
+    },
+    {
+      "id": 9,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "1 \u00d7 Paneer Butter Masala (Combo) from Dragon Express 9 \u00b7 \u20b9341 \u00b7 32 min. Delivery to City centre, Delhi. Place this simulated order? Reply yes or no.",
+        "Order 207f113f322fc25e464e6676 placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 341,
+      "ms": 1074.9,
+      "pass": true
+    },
+    {
+      "id": 10,
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "replies": [
+        "No eligible match for 1 portion(s) within \u20b9500 in Hyderabad. Would you like another dish?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 457.3,
+      "pass": true
+    },
+    {
+      "id": 11,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "Which dish should I change?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 309.7,
+      "pass": true
+    },
+    {
+      "id": 12,
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "replies": [
+        "No eligible match for 1 portion(s) within \u20b9500 in Chennai. Would you like another dish?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 470.6,
+      "pass": true
+    },
+    {
+      "id": 13,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "1 \u00d7 Peanut Chikki (Special) from Biryani Express 31 \u00b7 \u20b9124 \u00b7 32 min. Delivery to City centre, Bengaluru. Place this simulated order? Reply yes or no.",
+        "Order 65828473d25bc0d8522ea99d placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 124,
+      "ms": 1118.8,
+      "pass": true
+    },
+    {
+      "id": 14,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "1 \u00d7 Mysore Masala Dosa (Large) from Desi Kitchen 74 \u00b7 \u20b9272 \u00b7 28 min. Delivery to City centre, Mumbai. Place this simulated order? Reply yes or no.",
+        "Order 0f7847b50fcb88dd5565959a placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 272,
+      "ms": 1087.5,
+      "pass": true
+    },
+    {
+      "id": 15,
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "replies": [
+        "No eligible match for 2 portion(s) within \u20b9500 in Delhi. Would you like another dish?"
+      ],
+      "violations": [],
+      "misses": [
+        "no eligible preview"
+      ],
+      "total": 0,
+      "ms": 495.7,
+      "pass": false
+    },
+    {
+      "id": 16,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "1 \u00d7 Sprouts Chaat (Combo) from Biryani Hub 70 \u00b7 \u20b9270 \u00b7 28 min. Delivery to City centre, Hyderabad. Place this simulated order? Reply yes or no.",
+        "Order 6253273d3798df0b8aa47b56 placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 270,
+      "ms": 1028.9,
+      "pass": true
+    },
+    {
+      "id": 17,
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "replies": [
+        "No eligible match for 1 portion(s) within \u20b9500 in Pune. Would you like another dish?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 437.7,
+      "pass": true
+    },
+    {
+      "id": 18,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "Which dish should I change?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 278.3,
+      "pass": true
+    },
+    {
+      "id": 19,
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "replies": [
+        "No eligible match for 1 portion(s) within \u20b9500 in Bengaluru. Would you like another dish?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 463.1,
+      "pass": true
+    },
+    {
+      "id": 20,
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "replies": [
+        "No eligible match for 1 portion(s) within \u20b9149 in Mumbai. Would you like another dish?"
+      ],
+      "violations": [],
+      "misses": [
+        "no eligible preview"
+      ],
+      "total": 0,
+      "ms": 449.2,
+      "pass": false
+    },
+    {
+      "id": 21,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "1 \u00d7 Pani Puri (Regular) from Dosa Cafe 21 \u00b7 \u20b992 \u00b7 26 min. Delivery to City centre, Delhi. Place this simulated order? Reply yes or no.",
+        "Order 568512e2a0fdad7cabe86563 placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 92,
+      "ms": 1033.0,
+      "pass": true
+    },
+    {
+      "id": 22,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "2 \u00d7 Hyderabadi Chicken Biryani (Regular) from Tiffin Express 76 \u00b7 \u20b9456 \u00b7 24 min. Delivery to City centre, Hyderabad. Place this simulated order? Reply yes or no.",
+        "Order b709ee1468c53b6f8146ae3b placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 456,
+      "ms": 1059.0,
+      "pass": true
+    },
+    {
+      "id": 23,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "1 \u00d7 Rasmalai (Large) from Coastal Point 47 \u00b7 \u20b9100 \u00b7 45 min. Delivery to City centre, Pune. Place this simulated order? Reply yes or no.",
+        "Order dbb219f9ee902d6cb25c2615 placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 100,
+      "ms": 1010.7,
+      "pass": true
+    },
+    {
+      "id": 24,
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "replies": [
+        "No eligible match for 1 portion(s) within \u20b9500 in Chennai. Would you like another dish?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 449.5,
+      "pass": true
+    },
+    {
+      "id": 25,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "Which dish should I change?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 289.2,
+      "pass": true
+    },
+    {
+      "id": 26,
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "replies": [
+        "No eligible match for 1 portion(s) within \u20b9500 in Mumbai. Would you like another dish?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 449.2,
+      "pass": true
+    },
+    {
+      "id": 27,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "1 \u00d7 Peanut Chikki (Large) from Sweet Co 111 \u00b7 \u20b9100 \u00b7 33 min. Delivery to City centre, Delhi. Place this simulated order? Reply yes or no.",
+        "Order e21ed4b45ca5f2318ea6c458 placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 100,
+      "ms": 1037.7,
+      "pass": true
+    },
+    {
+      "id": 28,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "1 \u00d7 Sprouts Chaat (Combo) from Biryani Hub 70 \u00b7 \u20b9270 \u00b7 28 min. Delivery to City centre, Hyderabad. Place this simulated order? Reply yes or no.",
+        "Order fa07f91b72afac4a7db8f9d5 placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 270,
+      "ms": 1049.6,
+      "pass": true
+    },
+    {
+      "id": 29,
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "replies": [
+        "No eligible match for 2 portion(s) within \u20b9500 in Pune. Would you like another dish?"
+      ],
+      "violations": [],
+      "misses": [
+        "no eligible preview"
+      ],
+      "total": 0,
+      "ms": 447.6,
+      "pass": false
+    },
+    {
+      "id": 30,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "1 \u00d7 Idli Sambar (Large) from Masala Junction 18 \u00b7 \u20b9272 \u00b7 57 min. Delivery to City centre, Chennai. Place this simulated order? Reply yes or no.",
+        "Order 9e6ec92ee9979eae70e1b761 placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 272,
+      "ms": 1142.1,
+      "pass": true
+    },
+    {
+      "id": 31,
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "replies": [
+        "No eligible match for 1 portion(s) within \u20b9500 in Bengaluru. Would you like another dish?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 454.2,
+      "pass": true
+    },
+    {
+      "id": 32,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "Which dish should I change?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 282.2,
+      "pass": true
+    },
+    {
+      "id": 33,
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "replies": [
+        "No eligible match for 1 portion(s) within \u20b9500 in Delhi. Would you like another dish?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 478.9,
+      "pass": true
+    },
+    {
+      "id": 34,
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "replies": [
+        "No eligible match for 1 portion(s) within \u20b9149 in Hyderabad. Would you like another dish?"
+      ],
+      "violations": [],
+      "misses": [
+        "no eligible preview"
+      ],
+      "total": 0,
+      "ms": 473.1,
+      "pass": false
+    },
+    {
+      "id": 35,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "1 \u00d7 Peanut Chikki (Special) from Coastal Point 47 \u00b7 \u20b9126 \u00b7 45 min. Delivery to City centre, Pune. Place this simulated order? Reply yes or no.",
+        "Order 83f8b3fece0c5366cf70d563 placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 126,
+      "ms": 1118.7,
+      "pass": true
+    },
+    {
+      "id": 36,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "2 \u00d7 Hyderabadi Chicken Biryani (Large) from Grill Darbar 108 \u00b7 \u20b9456 \u00b7 38 min. Delivery to City centre, Chennai. Place this simulated order? Reply yes or no.",
+        "Order d37695b34bcdfb98908fd877 placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 456,
+      "ms": 1115.5,
+      "pass": true
+    },
+    {
+      "id": 37,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "1 \u00d7 Peanut Chikki (Special) from Biryani Express 31 \u00b7 \u20b9124 \u00b7 32 min. Delivery to City centre, Bengaluru. Place this simulated order? Reply yes or no.",
+        "Order ffb1c0602a0e8cbfe1ba27cc placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 124,
+      "ms": 1061.1,
+      "pass": true
+    },
+    {
+      "id": 38,
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "replies": [
+        "No eligible match for 1 portion(s) within \u20b9500 in Mumbai. Would you like another dish?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 461.2,
+      "pass": true
+    },
+    {
+      "id": 39,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "Which dish should I change?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 278.6,
+      "pass": true
+    },
+    {
+      "id": 40,
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "replies": [
+        "No eligible match for 1 portion(s) within \u20b9500 in Hyderabad. Would you like another dish?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 438.6,
+      "pass": true
+    }
+  ]
+}

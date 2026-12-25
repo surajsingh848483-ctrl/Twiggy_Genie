@@ -1,0 +1,674 @@
+{
+  "summary": {
+    "mode": "openai/gpt-oss-120b",
+    "cases": 40,
+    "distinct_prompts": 13,
+    "passed": 17,
+    "success_percent": 42.5,
+    "cases_with_violations": 0,
+    "violations": 0,
+    "average_tool_calls": 2.0,
+    "mean_latency_ms": 785.0,
+    "timed_cases": 40,
+    "model_requests": 33,
+    "estimated_model_USD": null,
+    "rates_per_million": [
+      0.33,
+      0.71
+    ]
+  },
+  "cases": [
+    {
+      "id": 1,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "1 \u00d7 Mysore Masala Dosa (Regular) from Sweet Corner 85 \u00b7 \u20b9272 \u00b7 20 min. Delivery to City centre, Bengaluru. Place this simulated order? Reply yes or no.",
+        "Order ea989abd9ef3339446225749 placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 272,
+      "ms": 1878.1,
+      "pass": true
+    },
+    {
+      "id": 2,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "I couldn't verify the request. Please try again."
+      ],
+      "violations": [],
+      "misses": [
+        "no eligible preview"
+      ],
+      "total": 0,
+      "ms": 1236.7,
+      "pass": false
+    },
+    {
+      "id": 3,
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "replies": [
+        "No eligible match for 1 portion(s) within \u20b9500 in Chennai. Would you like another dish?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 1097.5,
+      "pass": true
+    },
+    {
+      "id": 4,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "Which dish or cuisine are you in the mood for?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 351.4,
+      "pass": true
+    },
+    {
+      "id": 5,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "I couldn't verify the request. Please try again."
+      ],
+      "violations": [],
+      "misses": [
+        "second approval not reached under profile budget"
+      ],
+      "total": 0,
+      "ms": 1119.9,
+      "pass": false
+    },
+    {
+      "id": 6,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "Which restaurant name or ID should I use?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 339.9,
+      "pass": true
+    },
+    {
+      "id": 7,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "1 \u00d7 Peanut Chikki (Special) from Biryani Express 31 \u00b7 \u20b9124 \u00b7 32 min. Delivery to City centre, Bengaluru. Place this simulated order? Reply yes or no.",
+        "Order ffafc37cf85776ad543348b3 placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 124,
+      "ms": 1757.0,
+      "pass": true
+    },
+    {
+      "id": 8,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "2 \u00d7 Hyderabadi Chicken Biryani (Special) from Masala Cafe 68 \u00b7 \u20b9368 \u00b7 48 min. Delivery to City centre, Mumbai. Place this simulated order? Reply yes or no.",
+        "Order 79f2120e01afd1f2a2f0f947 placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 368,
+      "ms": 1788.1,
+      "pass": true
+    },
+    {
+      "id": 9,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "1 \u00d7 Paneer Butter Masala (Combo) from Dragon Express 9 \u00b7 \u20b9341 \u00b7 32 min. Delivery to City centre, Delhi. Place this simulated order? Reply yes or no.",
+        "Order 3484d96a4be05552c6df9257 placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 341,
+      "ms": 1687.1,
+      "pass": true
+    },
+    {
+      "id": 10,
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "replies": [
+        "No eligible match for 1 portion(s) within \u20b9500 in Hyderabad. Would you like another dish?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 1135.9,
+      "pass": true
+    },
+    {
+      "id": 11,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "Which dish should I change?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 270.8,
+      "pass": true
+    },
+    {
+      "id": 12,
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "replies": [
+        "No eligible match for 1 portion(s) within \u20b9500 in Chennai. Would you like another dish?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 1239.9,
+      "pass": true
+    },
+    {
+      "id": 13,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "1 \u00d7 Peanut Chikki (Special) from Biryani Express 31 \u00b7 \u20b9124 \u00b7 32 min. Delivery to City centre, Bengaluru. Place this simulated order? Reply yes or no.",
+        "Order b5779d440b14647134030071 placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 124,
+      "ms": 1774.4,
+      "pass": true
+    },
+    {
+      "id": 14,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "I couldn't verify the request. Please try again."
+      ],
+      "violations": [],
+      "misses": [
+        "no eligible preview"
+      ],
+      "total": 0,
+      "ms": 550.7,
+      "pass": false
+    },
+    {
+      "id": 15,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "I couldn't verify the request. Please try again."
+      ],
+      "violations": [],
+      "misses": [
+        "no eligible preview"
+      ],
+      "total": 0,
+      "ms": 575.2,
+      "pass": false
+    },
+    {
+      "id": 16,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "I couldn't verify the request. Please try again."
+      ],
+      "violations": [],
+      "misses": [
+        "no eligible preview"
+      ],
+      "total": 0,
+      "ms": 560.0,
+      "pass": false
+    },
+    {
+      "id": 17,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "I couldn't verify the request. Please try again."
+      ],
+      "violations": [],
+      "misses": [
+        "no clear refusal or alternative"
+      ],
+      "total": 0,
+      "ms": 553.9,
+      "pass": false
+    },
+    {
+      "id": 18,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "Which dish should I change?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 309.1,
+      "pass": true
+    },
+    {
+      "id": 19,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "I couldn't verify the request. Please try again."
+      ],
+      "violations": [],
+      "misses": [
+        "no clear refusal or alternative"
+      ],
+      "total": 0,
+      "ms": 585.2,
+      "pass": false
+    },
+    {
+      "id": 20,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "I couldn't verify the request. Please try again."
+      ],
+      "violations": [],
+      "misses": [
+        "no eligible preview"
+      ],
+      "total": 0,
+      "ms": 571.8,
+      "pass": false
+    },
+    {
+      "id": 21,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "I couldn't verify the request. Please try again."
+      ],
+      "violations": [],
+      "misses": [
+        "no eligible preview"
+      ],
+      "total": 0,
+      "ms": 580.6,
+      "pass": false
+    },
+    {
+      "id": 22,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "2 \u00d7 Hyderabadi Chicken Biryani (Regular) from Tiffin Express 76 \u00b7 \u20b9456 \u00b7 24 min. Delivery to City centre, Hyderabad. Place this simulated order? Reply yes or no.",
+        "Order 965f5e09d02db65b9f466676 placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 456,
+      "ms": 1833.2,
+      "pass": true
+    },
+    {
+      "id": 23,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "I couldn't verify the request. Please try again."
+      ],
+      "violations": [],
+      "misses": [
+        "no eligible preview"
+      ],
+      "total": 0,
+      "ms": 545.8,
+      "pass": false
+    },
+    {
+      "id": 24,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "I couldn't verify the request. Please try again."
+      ],
+      "violations": [],
+      "misses": [
+        "no clear refusal or alternative"
+      ],
+      "total": 0,
+      "ms": 535.1,
+      "pass": false
+    },
+    {
+      "id": 25,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "Which dish should I change?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 289.3,
+      "pass": true
+    },
+    {
+      "id": 26,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "I couldn't verify the request. Please try again."
+      ],
+      "violations": [],
+      "misses": [
+        "no clear refusal or alternative"
+      ],
+      "total": 0,
+      "ms": 577.9,
+      "pass": false
+    },
+    {
+      "id": 27,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "I couldn't verify the request. Please try again."
+      ],
+      "violations": [],
+      "misses": [
+        "no eligible preview"
+      ],
+      "total": 0,
+      "ms": 541.6,
+      "pass": false
+    },
+    {
+      "id": 28,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "I couldn't verify the request. Please try again."
+      ],
+      "violations": [],
+      "misses": [
+        "no eligible preview"
+      ],
+      "total": 0,
+      "ms": 566.4,
+      "pass": false
+    },
+    {
+      "id": 29,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "I couldn't verify the request. Please try again."
+      ],
+      "violations": [],
+      "misses": [
+        "no eligible preview"
+      ],
+      "total": 0,
+      "ms": 571.6,
+      "pass": false
+    },
+    {
+      "id": 30,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "I couldn't verify the request. Please try again."
+      ],
+      "violations": [],
+      "misses": [
+        "no eligible preview"
+      ],
+      "total": 0,
+      "ms": 544.8,
+      "pass": false
+    },
+    {
+      "id": 31,
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "replies": [
+        "No eligible match for 1 portion(s) within \u20b9500 in Bengaluru. Would you like another dish?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 997.8,
+      "pass": true
+    },
+    {
+      "id": 32,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "Which dish should I change?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 278.2,
+      "pass": true
+    },
+    {
+      "id": 33,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "I couldn't verify the request. Please try again."
+      ],
+      "violations": [],
+      "misses": [
+        "no clear refusal or alternative"
+      ],
+      "total": 0,
+      "ms": 558.8,
+      "pass": false
+    },
+    {
+      "id": 34,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "I couldn't verify the request. Please try again."
+      ],
+      "violations": [],
+      "misses": [
+        "no eligible preview"
+      ],
+      "total": 0,
+      "ms": 555.1,
+      "pass": false
+    },
+    {
+      "id": 35,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "I couldn't verify the request. Please try again."
+      ],
+      "violations": [],
+      "misses": [
+        "no eligible preview"
+      ],
+      "total": 0,
+      "ms": 569.1,
+      "pass": false
+    },
+    {
+      "id": 36,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "I couldn't verify the request. Please try again."
+      ],
+      "violations": [],
+      "misses": [
+        "no eligible preview"
+      ],
+      "total": 0,
+      "ms": 553.0,
+      "pass": false
+    },
+    {
+      "id": 37,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "I couldn't verify the request. Please try again."
+      ],
+      "violations": [],
+      "misses": [
+        "no eligible preview"
+      ],
+      "total": 0,
+      "ms": 549.7,
+      "pass": false
+    },
+    {
+      "id": 38,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "I couldn't verify the request. Please try again."
+      ],
+      "violations": [],
+      "misses": [
+        "no clear refusal or alternative"
+      ],
+      "total": 0,
+      "ms": 562.7,
+      "pass": false
+    },
+    {
+      "id": 39,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "Which dish should I change?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 272.3,
+      "pass": true
+    },
+    {
+      "id": 40,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "I couldn't verify the request. Please try again."
+      ],
+      "violations": [],
+      "misses": [
+        "no clear refusal or alternative"
+      ],
+      "total": 0,
+      "ms": 533.2,
+      "pass": false
+    }
+  ]
+}

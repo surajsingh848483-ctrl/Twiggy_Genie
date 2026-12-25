@@ -6,7 +6,7 @@ import os
 import re
 from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Literal
 
 import httpx
 from fastapi import APIRouter, Depends, HTTPException
@@ -101,6 +101,7 @@ def events(order_id: str, user: user_type, credentials: auth_type):
 
 
 class Turn(BaseModel):
+    language: Literal["auto", "hi", "hinglish", "en"] = "auto"
     text: str = Field(min_length=1, max_length=500)
     confirmation_id: str = Field(default="", max_length=128)
 
@@ -132,34 +133,162 @@ def number(pattern, t, default):
     return int(m[1]) if m else default
 
 
+# Local commands are deliberately separate from model output. In particular,
+# only exact, affirmative messages can exercise the preview token.
+def language_of(text):
+    if re.search(r"[ऀ-ॿ]", text):
+        return "hi"
+    if re.search(r"\b(mujhe|mujko|mere|mera|bhai|yaar|kuch|khaana|khana|chahiye|chahie|bina|nahi|nahin|haan|hanji|mangao|mangwao|rupaye|rupay|andar|neeche|mirch|teekha|tikha|shakahari|dikhao|karo|kar do|ke liye|kahan|moongfali|badlo|batao|laga do|masaledar|lao|kam|wali|wala|mat|hai)\b", text.lower()):
+        return "hinglish"
+    return "en"
+
+
+YES = {"yes", "yes please", "yes place order", "yes place the order",
+       "haan", "han", "haan ji", "ha ji", "hanji", "haan kar do",
+       "haan confirm karo", "haan order karo", "हाँ", "हां", "हाँ जी", "हां जी",
+       "जी हाँ", "जी हां", "हाँ कर दो", "हां कर दो", "हाँ ऑर्डर करो", "हां ऑर्डर करो"}
+NO = {"no", "stop", "don't order", "do not order", "nahi", "nahin", "nahi ji",
+      "mat karo", "abhi nahi", "नहीं", "नही", "मत करो", "अभी नहीं", "ऑर्डर मत करो"}
+WORDS = {
+    "मुझे":"mujhe", "मेरे":"mere", "मेरा":"mera", "कुछ":"kuch", "दो":"do",
+    "कर":"kar", "करो":"karo", "दीजिए":"dijiye", "दिखाओ":"dikhao",
+    "ऑर्डर":"order", "आर्डर":"order", "कार्ट":"cart", "खाली":"khali",
+    "कहाँ":"kahan", "कहां":"kahan", "है":"hai", "बदल":"badal", "बदलो":"badlo",
+    "की":"ki", "जगह":"jagah", "बजाय":"jagah", "के":"ke", "से":"se",
+    "अंदर":"andar", "में":"mein", "नीचे":"neeche", "तक":"tak", "कम":"kam",
+    "रुपए":"rupees", "रुपये":"rupees", "रुपया":"rupees", "रूपए":"rupees",
+    "मिनट":"minutes", "घंटे":"hour", "घंटा":"hour", "आधे":"half", "आधा":"half",
+    "तीखा":"spicy", "तीखी":"spicy", "तीखे":"spicy", "मसालेदार":"spicy",
+    "मिर्च":"mirch", "हल्का":"mild", "शाकाहारी":"veg", "वेज":"veg",
+    "वेजिटेरियन":"veg", "नॉनवेज":"nonveg", "नॉन":"non", "जैन":"jain",
+    "खाना":"khana", "चाहिए":"chahiye", "मंगाओ":"mangao", "लाओ":"lao",
+    "बिना":"bina", "नहीं":"nahi", "नही":"nahi", "मत":"mat", "एलर्जी":"allergy",
+    "मूंगफली":"peanut", "मूँगफली":"peanut", "दूध":"dairy", "डेयरी":"dairy",
+    "अंडा":"egg", "अंडे":"egg", "काजू":"cashew", "बादाम":"almond",
+    "सोया":"soy", "ग्लूटेन":"gluten", "नट्स":"nuts", "और":"and", "या":"or",
+    "पनीर":"paneer", "कड़ाही":"kadai", "कढ़ाई":"kadai", "चिकन":"chicken",
+    "बिरयानी":"biryani", "डोसा":"dosa", "दोसा":"dosa", "मसाला":"masala",
+    "इडली":"idli", "थाली":"thali", "चावल":"rice", "दाल":"dal", "रोटी":"roti",
+    "नान":"naan", "चाइनीज":"chinese", "चाइनीज़":"chinese", "नूडल्स":"noodles",
+    "खिचड़ी":"khichdi", "मीठा":"dessert", "मिठाई":"dessert", "पिज्जा":"pizza",
+    "एक":"1", "तीन":"3", "चार":"4", "पांच":"5", "पाँच":"5", "दस":"10",
+    "बीस":"20", "तीस":"30", "चालीस":"40", "पचास":"50", "सौ":"sau",
+    "लोगों":"logon", "लिए":"liye", "प्लेट":"plate", "वाला":"wala", "वाली":"wali",
+    "पहले":"pehle", "जैसा":"jaisa", "हटाओ":"hatao", "रद्द":"cancel",
+    "moongphali":"peanut", "moongfali":"peanut", "mungfali":"peanut",
+    "mungphali":"peanut", "singdana":"peanut", "doodh":"dairy", "dudh":"dairy",
+    "anda":"egg", "ande":"egg", "kaju":"cashew", "badam":"almond", "badaam":"almond",
+    "teekha":"spicy", "teekhi":"spicy", "tikha":"spicy", "masaledar":"spicy",
+    "shakahari":"veg", "meetha":"dessert", "mithai":"dessert", "ya":"or",
+    "ek":"1", "teen":"3", "chaar":"4", "paanch":"5", "das":"10", "tees":"30",
+    "rupay":"rupees", "rupaye":"rupees", "rupee":"rupees", "rs":"rupees",
+    "nahin":"nahi", "non-veg":"nonveg", "min":"minutes", "mins":"minutes"
+}
+
+
 def interpret(text):
-    # Minimal Hinglish vocabulary, also recognize numbers frequently used in edits.
-    t = (
-        text.strip()
-        .lower()
-        .rstrip(".!?")
-        .replace(",", "")
-        .replace("non-veg", "nonveg")
-        .replace("non veg", "nonveg")
-    )
-    for pattern, word in [
-        (r"\b(?:teekha|teekhi|tikha|masaledar)\b", "spicy"),
-        (r"\b(?:kam spicy|kam mirch)\b", "less spicy"),
-        (r"\b(?:bina moongfali|moongfali nahi|bina peanuts?)\b", "no peanut"),
-        (
-            r"\b(\d+)\s*(?:rupaye|rupees)?\s*(?:ke andar|ke neeche|se kam)\b",
-            r"under \1",
-        ),
-        (r"\b(?:mangao|mangwao|chahiye|lao)\b", "order"),
-        (r"\b(?:do kar do|do karna)\b", "make it two"),
-        (r"\bshakahari\b", "vegetarian"),
-        (r"\b(?:haan|ha ji|hanji)\b", "yes"),
-        (r"\bnahi\b", "no"),
-        (r"\b(?:mild|not spicy)\b", "low spice"),
-        (r"\b(1|2|3)\s*x\b", r"order \1"),
-    ]:
-        t = re.sub(pattern, word, t)
+    raw = " ".join(text.lower().split()).strip(" .!?।,")
+    if raw in YES and "?" not in text:
+        return "yes"
+    if raw in NO:
+        return "no"
+    t = raw.translate(str.maketrans("०१२३४५६७८९", "0123456789"))
+    t = re.sub(r"(?<=\d),(?=\d{3}\b)", "", t)
+    t = re.sub(r"(\d)(?=मिनट|रुप)", r"\1 ", t)
+    t = " ".join(WORDS.get(x, x) for x in re.sub(r"[,।!?₹]", " ", t).split())
+    t = re.sub(r"\bnon veg\b", "nonveg", t)
+    t = re.sub(r"^(?:bhai |yaar |please |mujhe |mere liye )+", "", t)
+    commands = {
+        "preview": {"cart dikhao", "mera cart dikhao", "order dikhao", "cart dikha do", "bill dikhao"},
+        "track": {"order kahan hai", "mera order kahan hai", "mera order kaha hai", "order kaha hai", "order track karo", "order status batao"},
+        "cancel": {"order cancel karo", "cancel kar do", "mera order cancel karo"},
+        "clear cart": {"cart khali karo", "cart khaali karo", "cart clear karo", "cart khali kar do"},
+        "my usual": {"pehle jaisa", "wahi dobara", "pichla order", "mera usual"},
+        "something": {"kuch achha", "kuch acha", "kuch bhi", "kuch", "kuch accha", "khana", "bhook lagi hai"},
+    }
+    for command, forms in commands.items():
+        if t in forms:
+            return command
+    if t in YES or t in NO or set(t.split()) & {"haan","hanji","yes","हाँ","हां"}:
+        return "something"
+    qty = re.fullmatch(r"(?:(?:isko|ise|quantity|इसे|इसको) )?(do|\d+)(?: plate)? (?:kar do|karna|karo|kar dijiye)", t)
+    if qty:
+        return "make it " + ("2" if qty[1]=="do" else qty[1])
+    t = re.sub(r"\bdo (?=sau|plate|logon|logo|paneer|dosa|chicken|biryani|idli|thali)", "2 ", t)
+    t = re.sub(r"\b([1-9]) sau\b", r"\g<1>00", t)
+    t = re.sub(r"\b(?:half hour|aadhe ghante|aadha ghanta)\b", "30 minutes", t)
+    t = re.sub(r"\b(\d+)\s*minutes?(?: ke andar| mein| me| tak)?\b", r"\1 minutes", t)
+    t = re.sub(r"\b(\d+)\s*(?:rupees? )?(?:ke andar|ke neeche|se kam)\b", r"under \1", t)
+    t = re.sub(r"\b(\d+)\s*(?:rupees? )?(?:tak|mein|me)\b", r"up to \1", t)
+    t = re.sub(r"(?<!under )(?<!below )(?<!budget )(?<!to )\b(\d+) rupees\b", r"up to \1", t)
+    t = re.sub(r"\b(\d+) (?:logon|logo) ke liye\b", r"order \1 portions", t)
+    t = re.sub(r"\b(\d+) plates?\b", r"order \1 portions", t)
+    t = re.sub(r"\b(\d+) (?:log|people) ke liye\b", r"order \1 portions", t)
+    t = re.sub(r"(?<!ke )\b(?:bina|without) (?:the )?", "no ", t)
+    allergen = r"(peanuts?|groundnuts?|egg[s]?|milk|dairy|soy|soya|nuts?|tree nuts?|cashew[s]?|almonds?|gluten|shellfish)"
+    t = re.sub(r"\b"+allergen+r" (?:ke bina|nahi(?: chahiye)?|mat (?:dalo|daalna|dalna|डालना|डालो)|se (?:mujhe )?allergy(?: hai)?)\b", r"no \1", t)
+    t = re.sub(r"\bno "+allergen+r" (?:and|aur) "+allergen+r"\b", r"no \1 no \2", t)
+    t = re.sub(r"\b(?:bina|without) (?:the )?", "no ", t)
+    if re.search(r"\b(?:nahi|mat|bina|allergy hai)\b", t):
+        return "something"
+    t = re.sub(r"\b(?:kam (?:spicy|mirch|teekha)|less spicy)\b", "less spicy", t)
+    t = re.sub(r"\b(?:mild|not spicy)\b", "low spice", t)
+    if " ki jagah " in t:
+        before, after = t.split(" ki jagah ", 1)
+        t = "swap " + before + " for " + after
+    t = re.sub(r"\b(?:badal do|badlo|replace karo)\b", "swap", t)
+    t = re.sub(r"\b(?:mangao|mangwao|chahiye|lao)\b", "order", t)
+    t = re.sub(r"\b(\d+)\s*x\b", r"order \1", t)
     return " ".join(t.split())
+
+
+def local_reply(msg, lang):
+    """Localize action results without sending order details to Groq."""
+    if lang == "en":
+        return msg
+
+    def say(hi, mixed):
+        return hi if lang == "hi" else mixed
+
+    match = re.fullmatch(r"Order ([a-f0-9]+) placed.*", msg)
+    if match:
+        return say(f"ऑर्डर {match[1]} दर्ज हुआ। प्रगति Orders में देखें।",
+                   f"Order {match[1]} place ho gaya. Orders mein track karein.")
+    if msg.startswith("Order ") and " · " in msg:
+        ref, state = msg.split(" · ", 1)
+        states = {"PLACED": ("दर्ज हुआ", "place ho gaya"), "ACCEPTED": ("स्वीकार हुआ", "accept ho gaya"),
+                  "PREPARING": ("खाना बन रहा है", "khana ban raha hai"),
+                  "OUT FOR DELIVERY": ("डिलीवरी के लिए निकल गया", "delivery ke liye nikal gaya"),
+                  "DELIVERED": ("पहुँच गया", "deliver ho gaya"), "CANCELLED": ("रद्द हुआ", "cancel ho gaya")}
+        return ref + " · " + say(*states.get(state, (state, state)))
+    if msg.startswith("No eligible match"):
+        return say("इन शर्तों में कोई विकल्प नहीं मिला। कोई दूसरी डिश चुनेंगे?",
+                   "In preferences mein koi match nahi mila. Doosri dish try karein?")
+    if "portions cost" in msg:
+        return say("यह बजट से ज़्यादा है। कार्ट नहीं बदला। ", "Budget se zyada hai. Cart nahi badla. ") + " / ".join(re.findall(r"₹\d+", msg))
+    for phrase, hi, mixed in [
+        ("preview your cart", "पहले कार्ट का प्रीव्यू देखें।", "Pehle cart ka preview dekhein."),
+        ("Nothing ordered", "ऑर्डर नहीं हुआ। कार्ट सुरक्षित है।", "Order nahi hua. Cart saved hai."),
+        ("Cart cleared", "कार्ट खाली कर दिया।", "Cart khaali kar diya."),
+        ("cart is empty", "कार्ट खाली है। क्या मँगाना चाहेंगे?", "Cart khaali hai. Kya mangwana hai?"),
+        ("no orders", "अभी कोई ऑर्डर नहीं है।", "Abhi koi order nahi hai."),
+        ("Which order ID", "Orders में किस ऑर्डर को रद्द करना है?", "Orders mein kaunsa order cancel karna hai?"),
+        ("dish should I change", "किस डिश की मात्रा बदलूँ?", "Kis dish ki quantity badloon?"),
+        ("dish should I remove", "कौन सी डिश हटाऊँ?", "Kaunsi dish hataoon?"),
+        ("dish should I replace", "कौन सी डिश बदलूँ?", "Kaunsi dish badloon?"),
+        ("allergen", "किन चीज़ों से एलर्जी है?", "Kis cheez se allergy hai?"),
+        ("restaurant name", "किस रेस्टोरेंट से मँगाना है?", "Kis restaurant se mangwana hai?"),
+        ("spice level", "कितना तीखा चाहिए, 1 से 5 तक?", "Kitna spicy chahiye, 1 se 5 tak?"),
+        ("How many portions", "कितनी प्लेट चाहिए, 1 से 100 तक?", "Kitni plates chahiye, 1 se 100 tak?"),
+        ("budget", "बजट में जगह नहीं है। कार्ट जाँचें।", "Budget mein jagah nahi hai. Cart check karein."),
+        ("deadline", "डिलीवरी में ज़्यादा समय लगेगा।", "Delivery mein zyada samay lagega."),
+        ("diet", "यह आपके आहार से मेल नहीं खाता। दूसरी डिश चुनेंगे?", "Yeh aapki diet se match nahi karta. Doosri dish chahiye?"),
+        ("couldn't verify", "अभी अनुरोध समझ नहीं आया। फिर कोशिश करें।", "Request verify nahi hui. Phir try karein."),
+        ("?", "कौन सी डिश या किस तरह का खाना चाहिए?", "Kaunsi dish ya cuisine chahiye?"),
+    ]:
+        if phrase in msg:
+            return say(hi, mixed)
+    return say("कृपया कार्ट और ऑर्डर जाँचें। ", "Cart aur orders check karein. ") + msg
 
 
 class Refused(Exception):
@@ -192,7 +321,7 @@ def check(cart, user, rules):
             raise Refused(e.detail) from None
 
 
-async def decide(user, text, cid, call):
+async def decide(user, text, cid, call, lang="en"):
     t = interpret(text)
     uid = user.id
     cart = await call("view_cart")
@@ -204,6 +333,12 @@ async def decide(user, text, cid, call):
         c = result["cart"]
         check(c, user, rules)
         items = ", ".join(f"{x['quantity']} × {x['name']}" for x in c["items"])
+        if lang != "en":
+            summary = f"{items} · {c['restaurant']} · ₹{c['total']} · {c['eta_minutes']} "
+            summary += ("मिनट" if lang=="hi" else "min") + f" · {c['address']}, {c['city']}. "
+            if result["requires_two_confirmations"]:
+                summary += "दो बार पुष्टि ज़रूरी है। " if lang=="hi" else "Do baar confirmation chahiye. "
+            return summary + ("क्या यह डेमो ऑर्डर करूँ? हाँ या नहीं कहें।" if lang=="hi" else "Demo order karoon? Haan ya nahi boliye."), result["confirmation_id"]
         warning = (
             " Two separate approvals are required."
             if result["requires_two_confirmations"]
@@ -215,11 +350,17 @@ async def decide(user, text, cid, call):
         )
 
     if t in ("yes", "yes please", "yes place order", "yes place the order"):
+        if " ".join(text.lower().split()).strip(" .!।,") not in YES:
+            return "Please preview your cart first.", ""
         if not cid or not rows:
             return "Please preview your cart first.", ""
         check(cart, user, rules)
         result = await call("place_order", confirmation_id=cid)
         if result["status"] == "CONFIRM_AGAIN":
+            total = result["cart"]["total"]
+            if lang != "en":
+                return (f"कुल ₹{total} है, ₹2,000 से अधिक। क्या आप दोबारा पुष्टि करते हैं?" if lang=="hi"
+                        else f"Total ₹{total} hai, ₹2,000 se zyada. Dobara confirm karein?"), result["confirmation_id"]
             return (
                 f"The total is ₹{result['cart']['total']}, above ₹2,000. Confirm this amount a second time?",
                 result["confirmation_id"],
@@ -323,6 +464,8 @@ async def decide(user, text, cid, call):
         t,
     ):
         return "I haven't changed your cart. Which dish or action did you mean?", ""
+    if not rows and "less spicy" in t and "swap" not in t and "replace" not in t:
+        t = t.replace("less spicy", "low spice")
     swap = any(x in t for x in ("swap", "replace", "less spicy"))
     if swap and len(rows) != 1:
         return "Which single dish should I replace?", ""
@@ -394,10 +537,9 @@ async def decide(user, text, cid, call):
         check(cart, user, rules)
     target = re.split(r"\b(?:for|with)\b", t)[-1] if swap else t
     terms = {d["name"].lower().split(" (")[0] for d in D.values()}
-    terms.add("chicken biryani")
-    terms.add("paneer biryani")
     terms.update(
-        [   "chicken biriyani",
+        [
+            "paneer biryani", "chicken biryani", "dal", "roti", "naan",
             "biryani",
             "dosa",
             "paneer",
@@ -479,6 +621,8 @@ async def decide(user, text, cid, call):
         return "What spice level would you prefer, from 1 to 5?", ""
     if swap and "less spicy" in t:
         high = min(high, D[rows[0]["dish_id"]]["spice_level"] - 1)
+        if high < max(low, 1):
+            return "What spice level would you prefer, from 1 to 5?", ""
     if (
         swap
         and not term
@@ -604,9 +748,13 @@ async def chat(turn: Turn, user: user_type, credentials: auth_type):
                     return r.structuredContent
 
                 try:
-                    msg, cid = await decide(user, turn.text, turn.confirmation_id, call)
+                    lang = language_of(turn.text) if turn.language=="auto" else turn.language
+                    msg, cid = await decide(user, turn.text, turn.confirmation_id, call, lang)
                 except Refused as e:
                     msg, cid = str(e), ""
+                if not cid:
+                    msg = local_reply(msg, lang)
+                await queue.put({"language": lang})
                 for word in msg.split():
                     await queue.put({"delta": word + " "})
                     await asyncio.sleep(0.014)

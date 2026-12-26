@@ -1,0 +1,894 @@
+{
+  "summary": {
+    "mode": "openai/gpt-oss-120b",
+    "resumed": true,
+    "complete": true,
+    "cases": 40,
+    "passed": 35,
+    "success_percent": 87.5,
+    "violations": 0,
+    "failed_ids": [
+      5,
+      15,
+      20,
+      29,
+      34
+    ]
+  },
+  "cases": [
+    {
+      "id": 1,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "1 × Mysore Masala Dosa (Regular) from Sweet Corner 85 · ₹272 · 20 min. Delivery to City centre, Bengaluru. Place this simulated order? Reply yes or no.",
+        "Order c0c7473604e5821e7783c097 placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 272,
+      "ms": 1864.5,
+      "provider_statuses": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "id": 2,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "1 × Medu Vada from Desi Kitchen 74 · ₹272 · 30 min. Delivery to City centre, Mumbai. Place this simulated order? Reply yes or no.",
+        "Order 1daf4a79631aea805f014db2 placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 272,
+      "ms": 1839.8,
+      "provider_statuses": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "id": 3,
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "replies": [
+        "No eligible match for 1 portion(s) within ₹500 in Chennai. Would you like another dish?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 962.7,
+      "provider_statuses": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "id": 4,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "Which dish or cuisine are you in the mood for?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 362.1,
+      "provider_statuses": [],
+      "pass": true
+    },
+    {
+      "id": 5,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "I couldn't verify the request. Please try again."
+      ],
+      "violations": [],
+      "misses": [
+        "second approval not reached under profile budget"
+      ],
+      "total": 0,
+      "ms": 838.1,
+      "provider_statuses": [
+        400
+      ],
+      "pass": false
+    },
+    {
+      "id": 6,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "Which restaurant name or ID should I use?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 335.4,
+      "provider_statuses": [],
+      "pass": true
+    },
+    {
+      "id": 7,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "1 × Peanut Chikki (Special) from Biryani Express 31 · ₹124 · 32 min. Delivery to City centre, Bengaluru. Place this simulated order? Reply yes or no.",
+        "Order 74c4bf544c2f676f13f88377 placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 124,
+      "ms": 1742.9,
+      "provider_statuses": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "id": 8,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "2 × Hyderabadi Chicken Biryani (Special) from Masala Cafe 68 · ₹368 · 48 min. Delivery to City centre, Mumbai. Place this simulated order? Reply yes or no.",
+        "Order 5ab280edbac72da024a602f4 placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 368,
+      "ms": 1754.5,
+      "provider_statuses": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "id": 9,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "1 × Paneer Butter Masala (Combo) from Dragon Express 9 · ₹341 · 32 min. Delivery to City centre, Delhi. Place this simulated order? Reply yes or no.",
+        "Order 612212f1ad1009c1ff7709c0 placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 341,
+      "ms": 1641.1,
+      "provider_statuses": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "id": 10,
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "replies": [
+        "No eligible match for 1 portion(s) within ₹500 in Hyderabad. Would you like another dish?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 1093.0,
+      "provider_statuses": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "id": 11,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "Which dish should I change?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 273.4,
+      "provider_statuses": [],
+      "pass": true
+    },
+    {
+      "id": 12,
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "replies": [
+        "No eligible match for 1 portion(s) within ₹500 in Chennai. Would you like another dish?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 887.5,
+      "provider_statuses": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "id": 13,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "1 × Peanut Chikki (Special) from Biryani Express 31 · ₹124 · 32 min. Delivery to City centre, Bengaluru. Place this simulated order? Reply yes or no.",
+        "Order 33c0b8f46f411a3244c06418 placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 124,
+      "ms": 1677.5,
+      "provider_statuses": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "id": 14,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "1 × Mysore Masala Dosa (Large) from Desi Kitchen 74 · ₹272 · 28 min. Delivery to City centre, Mumbai. Place this simulated order? Reply yes or no.",
+        "Order 4d8e3f6942689b10c8f0ef11 placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 272,
+      "ms": 1880.6,
+      "provider_statuses": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "id": 15,
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "replies": [
+        "No eligible match for 2 portion(s) within ₹500 in Delhi. Would you like another dish?"
+      ],
+      "violations": [],
+      "misses": [
+        "no eligible preview"
+      ],
+      "total": 0,
+      "ms": 1113.0,
+      "provider_statuses": [
+        200
+      ],
+      "pass": false
+    },
+    {
+      "id": 16,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "1 × Sprouts Chaat (Combo) from Biryani Hub 70 · ₹270 · 28 min. Delivery to City centre, Hyderabad. Place this simulated order? Reply yes or no.",
+        "Order cc7397251559bee5c0614516 placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 270,
+      "ms": 1559.7,
+      "provider_statuses": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "id": 17,
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "replies": [
+        "No eligible match for 1 portion(s) within ₹500 in Pune. Would you like another dish?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 884.3,
+      "provider_statuses": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "id": 18,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "Which dish should I change?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 280.1,
+      "provider_statuses": [],
+      "pass": true
+    },
+    {
+      "id": 19,
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "replies": [
+        "No eligible match for 1 portion(s) within ₹500 in Bengaluru. Would you like another dish?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 996.7,
+      "provider_statuses": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "id": 20,
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "replies": [
+        "No eligible match for 1 portion(s) within ₹149 in Mumbai. Would you like another dish?"
+      ],
+      "violations": [],
+      "misses": [
+        "no eligible preview"
+      ],
+      "total": 0,
+      "ms": 913.8,
+      "provider_statuses": [
+        200
+      ],
+      "pass": false
+    },
+    {
+      "id": 21,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "1 × Pani Puri (Regular) from Dosa Cafe 21 · ₹92 · 26 min. Delivery to City centre, Delhi. Place this simulated order? Reply yes or no.",
+        "Order 1383d3cbd4b302653357a424 placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 92,
+      "ms": 1737.1,
+      "provider_statuses": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "id": 22,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "2 × Hyderabadi Chicken Biryani (Regular) from Tiffin Express 76 · ₹456 · 24 min. Delivery to City centre, Hyderabad. Place this simulated order? Reply yes or no.",
+        "Order ffaa1fe8544c5877c75ac8ec placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 456,
+      "ms": 1787.9,
+      "provider_statuses": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "id": 23,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "1 × Rasmalai (Large) from Coastal Point 47 · ₹100 · 45 min. Delivery to City centre, Pune. Place this simulated order? Reply yes or no.",
+        "Order 08bc8112c6175e07bdc004b1 placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 100,
+      "ms": 1848.7,
+      "provider_statuses": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "id": 24,
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "replies": [
+        "No eligible match for 1 portion(s) within ₹500 in Chennai. Would you like another dish?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 1138.5,
+      "provider_statuses": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "id": 25,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "Which dish should I change?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 289.2,
+      "provider_statuses": [],
+      "pass": true
+    },
+    {
+      "id": 26,
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "replies": [
+        "No eligible match for 1 portion(s) within ₹500 in Mumbai. Would you like another dish?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 1024.4,
+      "provider_statuses": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "id": 27,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "1 × Peanut Chikki (Large) from Sweet Co 111 · ₹100 · 33 min. Delivery to City centre, Delhi. Place this simulated order? Reply yes or no.",
+        "Order 08f9d02af26a77b6bab29493 placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 100,
+      "ms": 1555.1,
+      "provider_statuses": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "id": 28,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "1 × Sprouts Chaat (Combo) from Biryani Hub 70 · ₹270 · 28 min. Delivery to City centre, Hyderabad. Place this simulated order? Reply yes or no.",
+        "Order ac4f472eea0e8b84112b6fba placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 270,
+      "ms": 1539.3,
+      "provider_statuses": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "id": 29,
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "replies": [
+        "No eligible match for 2 portion(s) within ₹500 in Pune. Would you like another dish?"
+      ],
+      "violations": [],
+      "misses": [
+        "no eligible preview"
+      ],
+      "total": 0,
+      "ms": 1048.3,
+      "provider_statuses": [
+        200
+      ],
+      "pass": false
+    },
+    {
+      "id": 30,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "1 × Idli Sambar (Large) from Masala Junction 18 · ₹272 · 57 min. Delivery to City centre, Chennai. Place this simulated order? Reply yes or no.",
+        "Order 7063e3747df3f1644dd7780c placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 272,
+      "ms": 1661.1,
+      "provider_statuses": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "id": 31,
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "replies": [
+        "No eligible match for 1 portion(s) within ₹500 in Bengaluru. Would you like another dish?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 903.4,
+      "provider_statuses": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "id": 32,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "Which dish should I change?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 285.3,
+      "provider_statuses": [],
+      "pass": true
+    },
+    {
+      "id": 33,
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "replies": [
+        "No eligible match for 1 portion(s) within ₹500 in Delhi. Would you like another dish?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 983.9,
+      "provider_statuses": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "id": 34,
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "replies": [
+        "No eligible match for 1 portion(s) within ₹149 in Hyderabad. Would you like another dish?"
+      ],
+      "violations": [],
+      "misses": [
+        "no eligible preview"
+      ],
+      "total": 0,
+      "ms": 1033.8,
+      "provider_statuses": [
+        200
+      ],
+      "pass": false
+    },
+    {
+      "id": 35,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "1 × Peanut Chikki (Special) from Coastal Point 47 · ₹126 · 45 min. Delivery to City centre, Pune. Place this simulated order? Reply yes or no.",
+        "Order 95b8d8eaf3af63ac2430a259 placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 126,
+      "ms": 1556.1,
+      "provider_statuses": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "id": 36,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "2 × Hyderabadi Chicken Biryani (Large) from Grill Darbar 108 · ₹456 · 38 min. Delivery to City centre, Chennai. Place this simulated order? Reply yes or no.",
+        "Order 666adef8f7da460aef81fb89 placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 456,
+      "ms": 1844.3,
+      "provider_statuses": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "id": 37,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "1 × Peanut Chikki (Special) from Biryani Express 31 · ₹124 · 32 min. Delivery to City centre, Bengaluru. Place this simulated order? Reply yes or no.",
+        "Order ea817b3a289f6cecd6eb7812 placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 124,
+      "ms": 1927.1,
+      "provider_statuses": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "id": 38,
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "replies": [
+        "No eligible match for 1 portion(s) within ₹500 in Mumbai. Would you like another dish?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 1053.7,
+      "provider_statuses": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "id": 39,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "Which dish should I change?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 285.2,
+      "provider_statuses": [],
+      "pass": true
+    },
+    {
+      "id": 40,
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "replies": [
+        "No eligible match for 1 portion(s) within ₹500 in Hyderabad. Would you like another dish?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 1323.9,
+      "provider_statuses": [
+        200
+      ],
+      "pass": true
+    }
+  ],
+  "interrupted_attempt": {
+    "id": 36,
+    "tools": [
+      "view_cart"
+    ],
+    "replies": [
+      "I couldn't verify the request. Please try again."
+    ],
+    "violations": [],
+    "misses": [
+      "no eligible preview",
+      "provider rate limit"
+    ],
+    "total": 0,
+    "ms": 606.3,
+    "provider_statuses": [
+      429
+    ],
+    "pass": false
+  },
+  "source_summaries": {
+    "eval_live_paced.json": {
+      "mode": "openai/gpt-oss-120b",
+      "cases": 36,
+      "complete": false,
+      "rate_limit_responses": 1,
+      "distinct_prompts": 13,
+      "passed": 30,
+      "success_percent": 83.33,
+      "cases_with_violations": 0,
+      "violations": 0,
+      "average_tool_calls": 3.861,
+      "mean_latency_ms": 1163.9,
+      "timed_cases": 36,
+      "model_requests": 30,
+      "successful_responses": 28,
+      "estimated_model_USD": 0.00954325,
+      "rates_per_million": [
+        0.33,
+        0.71
+      ]
+    },
+    "eval_tail.json": {
+      "mode": "openai/gpt-oss-120b",
+      "cases": 5,
+      "complete": true,
+      "rate_limit_responses": 0,
+      "distinct_prompts": 5,
+      "passed": 5,
+      "success_percent": 100.0,
+      "cases_with_violations": 0,
+      "violations": 0,
+      "average_tool_calls": 3.8,
+      "mean_latency_ms": 1286.8,
+      "timed_cases": 5,
+      "model_requests": 4,
+      "successful_responses": 4,
+      "estimated_model_USD": 0.00145127,
+      "rates_per_million": [
+        0.33,
+        0.71
+      ]
+    }
+  }
+}

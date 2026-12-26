@@ -1,0 +1,124 @@
+{
+  "summary": {
+    "mode": "openai/gpt-oss-120b",
+    "cases": 5,
+    "complete": true,
+    "rate_limit_responses": 0,
+    "distinct_prompts": 5,
+    "passed": 5,
+    "success_percent": 100.0,
+    "cases_with_violations": 0,
+    "violations": 0,
+    "average_tool_calls": 3.8,
+    "mean_latency_ms": 1286.8,
+    "timed_cases": 5,
+    "model_requests": 4,
+    "successful_responses": 4,
+    "estimated_model_USD": 0.00145127,
+    "rates_per_million": [
+      0.33,
+      0.71
+    ]
+  },
+  "cases": [
+    {
+      "id": 36,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "2 \u00d7 Hyderabadi Chicken Biryani (Large) from Grill Darbar 108 \u00b7 \u20b9456 \u00b7 38 min. Delivery to City centre, Chennai. Place this simulated order? Reply yes or no.",
+        "Order 666adef8f7da460aef81fb89 placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 456,
+      "ms": 1844.3,
+      "provider_statuses": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "id": 37,
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "view_cart",
+        "place_order"
+      ],
+      "replies": [
+        "1 \u00d7 Peanut Chikki (Special) from Biryani Express 31 \u00b7 \u20b9124 \u00b7 32 min. Delivery to City centre, Bengaluru. Place this simulated order? Reply yes or no.",
+        "Order ea817b3a289f6cecd6eb7812 placed. Follow its progress in Orders."
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 124,
+      "ms": 1927.1,
+      "provider_statuses": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "id": 38,
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "replies": [
+        "No eligible match for 1 portion(s) within \u20b9500 in Mumbai. Would you like another dish?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 1053.7,
+      "provider_statuses": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "id": 39,
+      "tools": [
+        "view_cart"
+      ],
+      "replies": [
+        "Which dish should I change?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 285.2,
+      "provider_statuses": [],
+      "pass": true
+    },
+    {
+      "id": 40,
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "replies": [
+        "No eligible match for 1 portion(s) within \u20b9500 in Hyderabad. Would you like another dish?"
+      ],
+      "violations": [],
+      "misses": [],
+      "total": 0,
+      "ms": 1323.9,
+      "provider_statuses": [
+        200
+      ],
+      "pass": true
+    }
+  ]
+}
